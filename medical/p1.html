@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HealthCare Companion | Jayanthi</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        :root {
+            --primary: #3b82f6;
+            --danger: #ef4444;
+            --bg: #f8fafc;
+            --white: #ffffff;
+            --text: #1e293b;
+            --muted: #64748b;
+        }
+
+        body {
+            margin: 0;
+            background-color: #0f172a;
+            font-family: 'Inter', sans-serif;
+            display: flex;
+            justify-content: center;
+        }
+
+        .app-frame {
+            width: 100%;
+            max-width: 414px;
+            background: var(--bg);
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            background: var(--white);
+            padding: 18px;
+            text-align: center;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .logo {
+            color: var(--primary);
+            font-weight: 700;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .view {
+            flex: 1;
+            padding: 20px;
+            display: none;
+        }
+
+        .view.active { display: block; }
+
+        h2 { margin-bottom: 8px; }
+
+        .action-row {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .btn-card {
+            flex: 1;
+            padding: 18px;
+            border-radius: 14px;
+            color: white;
+            border: none;
+            text-align: left;
+        }
+
+        .btn-red { background: var(--danger); }
+        .btn-blue { background: var(--primary); }
+
+        .vital-card {
+            background: var(--white);
+            padding: 14px;
+            border-radius: 12px;
+            display: flex;
+            gap: 14px;
+            margin-bottom: 12px;
+        }
+
+        .icon-box {
+            padding: 10px;
+            border-radius: 10px;
+            background: #e0e7ff;
+            color: var(--primary);
+        }
+
+        nav {
+            background: var(--white);
+            display: flex;
+            justify-content: space-around;
+            padding: 10px 0;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        .nav-item {
+            border: none;
+            background: none;
+            color: var(--muted);
+            text-align: center;
+        }
+
+        .nav-item.active {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .nav-item span {
+            display: block;
+            font-size: 0.7rem;
+        }
+
+        .profile-header {
+            text-align: center;
+            padding: 20px 0;
+        }
+
+        .avatar {
+            width: 80px;
+            height: 80px;
+            background: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2rem;
+            margin: 0 auto 10px;
+        }
+
+        .profile-card {
+            background: var(--white);
+            padding: 18px;
+            border-radius: 12px;
+        }
+
+        .profile-card p {
+            margin: 8px 0;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="app-frame">
+
+    <header>
+        <div class="logo"><i data-lucide="shield-check"></i> HealthCare Companion</div>
+    </header>
+
+    <!-- HOME -->
+    <main id="home" class="view active">
+        <h2>Welcome, Jayanthi</h2>
+        <p style="color:var(--muted)">Your health status looks good today</p>
+
+        <div class="action-row">
+            <button class="btn-card btn-red"><strong>Emergency</strong><br><small>SOS</small></button>
+            <button class="btn-card btn-blue"><strong>Consult</strong><br><small>Doctor</small></button>
+        </div>
+
+        <div class="vital-card">
+            <div class="icon-box"><i data-lucide="activity"></i></div>
+            <div>
+                <p>Blood Pressure</p>
+                <strong>120 / 80 mmHg</strong>
+            </div>
+        </div>
+
+        <div class="vital-card">
+            <div class="icon-box"><i data-lucide="weight"></i></div>
+            <div>
+                <p>Weight</p>
+                <strong>56 kg</strong>
+            </div>
+        </div>
+    </main>
+
+    <!-- TRENDS -->
+    <main id="trends" class="view">
+        <h2>Health Trends</h2>
+        <canvas id="trendChart"></canvas>
+    </main>
+
+    <!-- PROFILE -->
+    <main id="profile" class="view">
+        <div class="profile-header">
+            <div class="avatar">JS</div>
+            <h3>Jayanthi Singampalli</h3>
+        </div>
+
+        <div class="profile-card">
+            <p><strong>Age:</strong> 20 years</p>
+            <p><strong>Weight:</strong> 56 kg</p>
+            <p><strong>Blood Pressure:</strong> 120 / 80 mmHg</p>
+            <p><strong>Blood Group:</strong> O+</p>
+
+            <button style="width:100%;margin-top:10px;padding:10px;border-radius:8px;border:1px solid #ddd;background:none;">
+                Edit Profile
+            </button>
+        </div>
+    </main>
+
+    <nav>
+        <button class="nav-item active" onclick="showView('home', this)">
+            <i data-lucide="home"></i><span>Home</span>
+        </button>
+        <button class="nav-item" onclick="showView('trends', this)">
+            <i data-lucide="trending-up"></i><span>Trends</span>
+        </button>
+        <button class="nav-item" onclick="showView('profile', this)">
+            <i data-lucide="user"></i><span>Profile</span>
+        </button>
+    </nav>
+
+</div>
+
+<script>
+    lucide.createIcons();
+
+    function showView(id, el) {
+        document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+        document.getElementById(id).classList.add('active');
+
+        document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+        el.classList.add('active');
+    }
+
+    new Chart(document.getElementById('trendChart'), {
+        type: 'line',
+        data: {
+            labels: ['Mon','Tue','Wed','Thu','Fri'],
+            datasets: [{
+                data: [72,75,70,78,74],
+                borderColor: '#3b82f6',
+                tension: 0.4
+            }]
+        },
+        options: { plugins: { legend: { display: false } } }
+    });
+</script>
+
+</body>
+</html>
